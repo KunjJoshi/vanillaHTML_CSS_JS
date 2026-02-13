@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-y: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Page 1 - Valentine Question */
+        #page1 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffc3f0 100%);
+        }
+
+        .valentine-card {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 500px;
+        }
+
+        .valentine-card h1 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .yes-btn {
+            background: #ff1493;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background: #ff007f;
+            transform: scale(1.1);
+        }
+
+        .no-btn {
+            background: #ddd;
+            color: #666;
+            position: fixed;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .valentine-card {
+                padding: 40px 30px;
+            }
+
+            .valentine-card h1 {
+                font-size: 1.8em;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            .deal-container h2,
+            .choice-container h2,
+            .rating-container h2 {
+                font-size: 2em;
+            }
+
+            .flip-card {
+                width: 280px;
+                height: 200px;
+            }
+
+            .flip-card-front h3,
+            .flip-card-back h3 {
+                font-size: 1.5em;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+            }
+
+            .option {
+                padding: 20px;
+                font-size: 1.1em;
+            }
+
+            .star {
+                font-size: 3em;
+            }
+
+            .emoji-popup {
+                font-size: 4em;
+            }
+
+            .rating-text {
+                font-size: 1.2em;
+            }
+        }
+
+        /* Page 2 - Make a Deal */
+        #page2 {
+            background: linear-gradient(135deg, #ffeef0 0%, #ffe0e9 100%);
+        }
+
+        .deal-container {
+            text-align: center;
+        }
+
+        .deal-container h2 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 350px;
+            height: 250px;
+            perspective: 1000px;
+            margin: 0 auto 30px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .flip-card-front {
+            background: white;
+            color: #ff1493;
+            cursor: pointer;
+        }
+
+        .flip-card-front h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .flip-icon {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+
+        .flip-card-back {
+            background: #ff1493;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-back h3 {
+            font-size: 1.8em;
+        }
+
+        .deal-btn {
+            background: #ff1493;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+            transition: all 0.3s;
+        }
+
+        .deal-btn:hover {
+            background: #ff007f;
+            transform: scale(1.1);
+        }
+
+        /* Page 3 - Multiple Choice */
+        #page3 {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4f0 100%);
+        }
+
+        .choice-container {
+            text-align: center;
+        }
+
+        .choice-container h2 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 500px;
+        }
+
+        .option {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+            font-size: 1.3em;
+            color: #ff1493;
+            font-weight: bold;
+        }
+
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+        }
+
+        .option.selected {
+            background: #ff1493;
+            color: white;
+        }
+
+        /* Page 4 - Rating */
+        #page4 {
+            background: linear-gradient(135deg, #ffe8f0 0%, #ffd5e5 100%);
+        }
+
+        .rating-container {
+            text-align: center;
+        }
+
+        .rating-container h2 {
+            color: #ff1493;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .star {
+            font-size: 4em;
+            cursor: pointer;
+            transition: all 0.3s;
+            filter: grayscale(100%);
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+        }
+
+        .star.active {
+            filter: grayscale(0%);
+        }
+
+        .emoji-popup {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .rating-text {
+            color: #ff1493;
+            font-size: 1.5em;
+            font-weight: bold;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Valentine Question -->
+    <div class="section" id="page1">
+        <div class="valentine-card">
+            <h1>Hi Sonia,<br>Will you be my valentine?</h1>
+            <div class="button-container">
+                <button class="btn yes-btn" onclick="handleYes()">Yes</button>
+                <button class="btn no-btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Make a Deal -->
+    <div class="section" id="page2">
+        <div class="deal-container">
+            <h2>Let's Make a Deal!</h2>
+            <div class="flip-card" id="flipCard" onclick="flipCard()">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <h3>You get</h3>
+                        <p style="font-size: 1.2em;">to hold my hands</p>
+                        <div class="flip-icon">🔄</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>I get</h3>
+                        <p style="font-size: 1.2em;">to hold your hands!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="deal-btn" id="dealBtn" onclick="handleDeal()">Make A Deal!</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Multiple Choice -->
+    <div class="section" id="page3">
+        <div class="choice-container">
+            <h2>Select Your Favorite</h2>
+            <div class="options">
+                <div class="option" onclick="selectOption(this, 'flowers')">🌸 Flowers</div>
+                <div class="option" onclick="selectOption(this, 'chocolates')">🍫 Chocolates</div>
+                <div class="option" onclick="selectOption(this, 'food')">🍕 Food</div>
+                <div class="option" onclick="selectOption(this, 'me')">❤️ Me</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 4: Rating -->
+    <div class="section" id="page4">
+        <div class="rating-container">
+            <h2>Rate Kunj as a boyfriend!</h2>
+            <div class="stars" id="stars">
+                <span class="star" onclick="rateStar(1)">⭐</span>
+                <span class="star" onclick="rateStar(2)">⭐</span>
+                <span class="star" onclick="rateStar(3)">⭐</span>
+                <span class="star" onclick="rateStar(4)">⭐</span>
+                <span class="star" onclick="rateStar(5)">⭐</span>
+            </div>
+            <div id="emojiPopup" class="emoji-popup"></div>
+            <div id="ratingText" class="rating-text"></div>
+        </div>
+    </div>
+
+    <script>
+        let scrollEnabled = false;
+        let dealMade = false;
+        let correctChoice = false;
+
+        // Initialize No button position
+        window.addEventListener('load', function() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.querySelector('.yes-btn');
+            const rect = yesBtn.getBoundingClientRect();
+            noBtn.style.left = (rect.right + 20) + 'px';
+            noBtn.style.top = rect.top + 'px';
+        });
+
+        // Page 1: Valentine Question
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const maxX = window.innerWidth - btn.offsetWidth - 20;
+            const maxY = window.innerHeight - btn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function handleYes() {
+            scrollEnabled = true;
+            document.body.style.overflowY = 'auto';
+            document.getElementById('noBtn').style.display = 'none';
+            document.getElementById('page2').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Page 2: Make a Deal
+        function flipCard() {
+            const card = document.getElementById('flipCard');
+            card.classList.add('flipped');
+            setTimeout(() => {
+                document.getElementById('dealBtn').style.display = 'block';
+            }, 800);
+        }
+
+        function handleDeal() {
+            dealMade = true;
+            document.getElementById('page3').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Page 3: Multiple Choice
+        function selectOption(element, choice) {
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            if (choice === 'me') {
+                correctChoice = true;
+                setTimeout(() => {
+                    document.getElementById('page4').scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            }
+        }
+
+        // Page 4: Rating
+        function rateStar(rating) {
+            const stars = document.querySelectorAll('.star');
+            const emojiPopup = document.getElementById('emojiPopup');
+            const ratingText = document.getElementById('ratingText');
+            
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+
+            const responses = {
+                1: { emoji: '🫡', text: 'All the best for your future endeavors' },
+                2: { emoji: '🙄', text: 'Should I send you the review form?' },
+                3: { emoji: '😭', text: "Well you don't have an option, you signed up for this" },
+                4: { emoji: '😒', text: 'Really? 4 Stars! Do you wanna hear about this for the rest of your life?' },
+                5: { emoji: '😎', text: "Good job, you selected the correct answer! This proves you're the 10/10 girlfriend!" }
+            };
+
+            emojiPopup.textContent = responses[rating].emoji;
+            ratingText.textContent = responses[rating].text;
+        }
+
+        // Prevent manual scrolling to locked sections
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            
+            if (!scrollEnabled && scrollPosition > windowHeight * 0.5) {
+                window.scrollTo(0, 0);
+            }
+            
+            if (scrollEnabled && !dealMade && scrollPosition > windowHeight * 1.5) {
+                window.scrollTo(0, windowHeight);
+            }
+            
+            if (dealMade && !correctChoice && scrollPosition > windowHeight * 2.5) {
+                window.scrollTo(0, windowHeight * 2);
+            }
+        });
+    </script>
+</body>
+</html>
